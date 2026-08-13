@@ -1,0 +1,92 @@
+.ai-core {
+  --core-size: 120px;
+  position: relative;
+  width: var(--core-size);
+  height: var(--core-size);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ai-core__orb {
+  width: 68%;
+  height: 68%;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+  position: relative;
+  z-index: 2;
+}
+
+.ai-core__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--line-bright);
+  inset: 0;
+}
+
+.ai-core__ring--mid { inset: 12%; border-color: rgba(22, 163, 74, 0.18); }
+.ai-core__ring--outer { animation: coreSpin 18s linear infinite; border-style: dashed; opacity: 0.5; }
+
+.ai-core__pulse-dot {
+  transform-origin: 50px 50px;
+  animation: corePulse 2.6s ease-in-out infinite;
+}
+
+.ai-core__label {
+  position: absolute;
+  bottom: -26px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chrome-500);
+  white-space: nowrap;
+}
+
+@keyframes coreSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes corePulse {
+  0%, 100% { opacity: 0.55; r: 8; }
+  50% { opacity: 1; r: 11; }
+}
+
+/* ---- idle: slow ambient breathing ---- */
+.ai-core--idle .ai-core__orb { animation: coreBreathe 4.5s ease-in-out infinite; }
+
+@keyframes coreBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.035); }
+}
+
+/* ---- listening: ring expands with a soft glow, faster pulse dot ---- */
+.ai-core--listening .ai-core__ring--mid {
+  animation: ringExpand 1.4s ease-out infinite;
+  border-color: rgba(22, 163, 74, 0.55);
+}
+.ai-core--listening .ai-core__pulse-dot { animation-duration: 1s; fill: #22c55e; }
+.ai-core--listening .ai-core__orb { filter: drop-shadow(0 0 22px rgba(22, 163, 74, 0.35)); }
+
+@keyframes ringExpand {
+  0% { transform: scale(0.92); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+/* ---- thinking: orb rocks slightly, dashed ring spins fast ---- */
+.ai-core--thinking .ai-core__ring--outer { animation-duration: 3s; border-color: rgba(251, 191, 36, 0.4); }
+.ai-core--thinking .ai-core__orb { animation: coreThink 1.6s ease-in-out infinite; }
+.ai-core--thinking .ai-core__pulse-dot { fill: #fbbf24; animation-duration: 0.7s; }
+
+@keyframes coreThink {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ---- speaking: rhythmic scale like a waveform pulse ---- */
+.ai-core--speaking .ai-core__orb { animation: coreSpeak 0.5s ease-in-out infinite; filter: drop-shadow(0 0 26px rgba(22, 163, 74, 0.55)); }
+.ai-core--speaking .ai-core__pulse-dot { animation-duration: 0.45s; fill: #16a34a; }
+
+@keyframes coreSpeak {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.08); }
+}

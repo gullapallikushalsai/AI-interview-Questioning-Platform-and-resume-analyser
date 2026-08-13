@@ -1,0 +1,109 @@
+.resume-page { padding: 44px 32px 90px; display: flex; flex-direction: column; gap: 24px; }
+
+.resume-page__head { max-width: 640px; }
+.resume-page__head h1 { font-size: 28px; margin: 12px 0 10px; }
+.resume-page__head p { font-size: 14px; }
+
+.resume-page__uploader { padding: 30px; display: flex; flex-direction: column; gap: 18px; }
+.resume-page__field { max-width: 420px; }
+
+.resume-page__dropzone {
+  border: 1.5px dashed var(--line-bright);
+  border-radius: 16px;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background: var(--void);
+}
+
+.resume-page__dropzone:hover { border-color: var(--glow-line); background: var(--glow-dim); }
+.resume-page__dropzone--active { border-color: var(--glow); background: var(--glow-dim); }
+.resume-page__dropzone--filled { padding: 18px; align-items: stretch; }
+
+.resume-page__dropzone-title { color: var(--chrome-200); font-size: 14px; }
+.resume-page__dropzone-sub { color: var(--chrome-700); font-size: 11px; letter-spacing: 0.05em; }
+
+.resume-page__file { display: flex; align-items: center; gap: 14px; }
+.resume-page__file-name { color: var(--chrome-100); font-size: 14px; }
+.resume-page__file-size { color: var(--chrome-700); font-size: 11px; margin-top: 2px; }
+.resume-page__file > button { margin-left: auto; }
+
+.resume-page__thinking {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 50px;
+}
+.resume-page__thinking p { color: var(--chrome-500); font-size: 12px; letter-spacing: 0.05em; }
+
+.resume-page__results { display: flex; flex-direction: column; gap: 20px; }
+
+.resume-page__score-card { padding: 30px; display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+.resume-page__score-card > div { flex: 1; min-width: 260px; }
+.resume-page__score-headline { font-size: 22px; margin: 10px 0 10px; }
+.resume-page__score-card p { font-size: 13.5px; }
+
+.resume-page__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.resume-page__skill-card { padding: 24px; }
+.resume-page__skill-card h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 16px; }
+
+.resume-page__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.resume-page__tips { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.resume-page__tips li { font-size: 13.5px; color: var(--chrome-300); }
+
+.resume-page__learning { padding: 28px; }
+.resume-page__learning h3 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin-bottom: 18px; }
+
+.resume-page__learning-list { display: flex; flex-direction: column; gap: 20px; }
+.resume-page__learning-item { display: flex; gap: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.resume-page__learning-item:first-child { padding-top: 0; border-top: none; }
+
+.resume-page__learning-num { font-size: 20px; color: var(--glow); min-width: 36px; }
+.resume-page__learning-skill { font-size: 15px; color: var(--chrome-100); font-weight: 600; margin-bottom: 6px; }
+.resume-page__learning-why { font-size: 13px; color: var(--chrome-500); margin-bottom: 6px; }
+.resume-page__learning-how { font-size: 13.5px; color: var(--chrome-300); }
+
+.resume-page__history { padding: 26px; }
+.resume-page__history h2 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 4px; }
+.resume-page__empty { color: var(--chrome-700); font-size: 12.5px; padding: 16px 0; }
+
+.resume-page__history-list { display: flex; flex-direction: column; margin-top: 10px; }
+.resume-page__history-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 6px;
+  border-top: 1px solid var(--line);
+  background: none;
+  border-left: none; border-right: none; border-bottom: none;
+  color: var(--chrome-200);
+  text-align: left;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+.resume-page__history-row:hover { background: var(--panel-2); }
+.resume-page__history-main { display: flex; align-items: center; gap: 10px; font-size: 13.5px; }
+.resume-page__history-meta { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--chrome-500); }
+
+@media (max-width: 860px) {
+  .resume-page__grid { grid-template-columns: 1fr; }
+  .resume-page__score-card { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  .resume-page { padding: 24px 14px 70px; }
+  .resume-page__head h1 { font-size: 22px; }
+  .resume-page__uploader { padding: 18px; }
+  .resume-page__dropzone { padding: 22px; }
+  .resume-page__learning-item { flex-direction: column; gap: 8px; }
+  .resume-page__history-row { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .resume-page__history-meta { width: 100%; justify-content: space-between; }
+}
